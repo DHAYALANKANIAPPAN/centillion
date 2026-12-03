@@ -1,25 +1,102 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>Centillion Labs | Enterprise architecture</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet"><title>Centillion Labs | Enterprise architecture</title>
 <style>/* Tokens */
-:root{color-scheme:light;--bg:#ffffff;--fg:#000000;--accent:#2c3480;--soft:rgb(0 0 0/.72);--rule:rgb(0 0 0/.16);--panel:#f7f7f7;--glass:rgb(255 255 255/.94);--grain:rgb(0 0 0/.018);--spot:rgb(44 52 128/.10);--pad:clamp(18px,4.8vw,96px);--gap:clamp(14px,2vw,38px);--space:clamp(64px,9vw,150px);--bar:64px;--s:8px;--m:16px;--l:24px;--xl:40px;--sans:Inter,Arial,Helvetica,sans-serif;--mono:ui-monospace,Consolas,monospace}
+:root{color-scheme:light;--bg:#ffffff;--fg:#000000;--accent:#2c3480;--soft:rgb(0 0 0/.72);--rule:rgb(0 0 0/.16);--panel:#f7f7f7;--glass:rgb(255 255 255/.94);--grain:rgb(0 0 0/.018);--spot:rgb(44 52 128/.10);--pad:clamp(18px,4.8vw,96px);--gap:clamp(14px,2vw,38px);--space:clamp(28px,min(4.2vw,6svh),72px);--bar:64px;--s:8px;--m:16px;--l:24px;--xl:40px;--sans:"Space Grotesk",Arial,Helvetica,sans-serif;--mono:ui-monospace,Consolas,monospace}
 /* Base */
-*{box-sizing:border-box}html{scroll-padding-top:calc(var(--bar) + var(--s))}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);overflow-wrap:break-word}body::after{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;background-image:repeating-conic-gradient(var(--grain) 0 25%,transparent 0 50%);background-size:3px 5px;opacity:.37}a{color:inherit;text-underline-offset:.24em}button,input,textarea{font:inherit;color:inherit}button,summary{cursor:pointer}button{background:var(--panel);border:1px solid var(--rule);padding:var(--s) var(--m)}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:4px}[hidden]{display:none!important}p,h1,h2,h3,ul,ol{margin:0}p{max-width:68ch;color:var(--soft)}p+p{margin-top:var(--s)}h1,h2,h3{line-height:1.02;letter-spacing:-.04em;font-weight:540}h1{font-size:clamp(48px,7.8vw,140px)}h2{font-size:clamp(42px,5.8vw,100px);max-width:18ch;margin:var(--m) 0 var(--xl)}h3{font-size:clamp(22px,2.1vw,36px);margin:var(--m) 0}.label,.hero-foot,.chips,.legal,.case small,.tabs,.filters,.step:before{font:11px/1.55 var(--mono);letter-spacing:.12em;text-transform:uppercase}.label,.hero-foot,.legal{color:var(--soft)}i{font-style:normal}.skip{position:fixed;top:-120px;left:var(--s);z-index:12;background:var(--bg);padding:var(--m)}.skip:focus{top:var(--s)}
+*{box-sizing:border-box}html{scroll-padding-top:calc(var(--bar) + var(--s))}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);overflow-wrap:break-word}body::after{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;background-image:repeating-conic-gradient(var(--grain) 0 25%,transparent 0 50%);background-size:3px 5px;opacity:.37}a{color:inherit;text-underline-offset:.24em}button,input,textarea{font:inherit;color:inherit}button,summary{cursor:pointer}button{background:var(--panel);border:1px solid var(--rule);padding:var(--s) var(--m)}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:4px}[hidden]{display:none!important}p,h1,h2,h3,ul,ol{margin:0}p{max-width:68ch;color:var(--soft)}p+p{margin-top:var(--s)}h1,h2,h3{line-height:1.02;letter-spacing:-.035em;font-weight:500}h1{font-size:clamp(48px,7.8vw,140px)}h2{font-size:clamp(42px,5.8vw,100px);max-width:18ch;margin:var(--m) 0 var(--xl)}h3{font-size:clamp(22px,2.1vw,36px);margin:var(--m) 0}.label,.hero-foot,.chips,.legal,.case small,.tabs,.filters,.step:before{font:11px/1.55 var(--mono);letter-spacing:.12em;text-transform:uppercase}.label,.hero-foot,.legal{color:var(--soft)}i{font-style:normal}.skip{position:fixed;top:-120px;left:var(--s);z-index:12;background:var(--bg);padding:var(--m)}.skip:focus{top:var(--s)}
 /* Layout */
 .wrap{width:min(calc(100% - var(--pad)*2),1760px);margin-inline:auto}.grid,.tiles,.offers,.mega nav,.stack,.foot-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}.grid>*,.tiles>*,.offers>*,.mega nav>*,.stack>*,.foot-grid>*{grid-column:span 12;min-width:0}.section,#ontology{padding-block:var(--space);border-top:1px solid var(--rule)}.chips{padding:0;display:flex;flex-wrap:wrap;gap:var(--s);list-style:none;margin:var(--m) 0}.chips li{border:1px solid var(--rule);padding:4px var(--s)}summary{list-style:none}summary::-webkit-details-marker{display:none}
 /* Components */
 header{position:fixed;inset:0 0 auto;z-index:7;transition:transform .24s,background .24s}.glass,header:has(.mega:not([hidden])),header:has(#mobile:not([hidden])){background:var(--glass);backdrop-filter:blur(18px)}header.away:not(:focus-within){transform:translateY(-100%)}.bar{height:var(--bar);padding-inline:var(--pad);display:flex;align-items:center;gap:var(--m);border-bottom:1px solid var(--rule)}.brand{font-size:21px;font-weight:700;letter-spacing:-.055em;text-decoration:none}.brand b{font-weight:400}.bar .brand{margin-right:auto}.bar>a:not(.brand){font-size:14px}.desktop{display:none}.bar button{font-size:14px}.progress{height:2px;background:var(--accent);transform:scaleX(var(--read,0));transform-origin:left}.mega{border-bottom:1px solid var(--rule);padding:var(--xl) var(--pad)}.mega a{text-decoration:none;border-left:1px solid var(--rule);padding:var(--m);display:grid;gap:var(--s)}.mega a span{color:var(--soft);font-size:14px}#mobile{height:calc(100dvh - var(--bar));overflow:auto;padding:var(--m) var(--pad)}#mobile a{display:block;font-size:clamp(24px,6vw,42px);padding:var(--s);border-bottom:1px solid var(--rule);text-decoration:none;animation:rise .3s both;animation-delay:calc(var(--n)*35ms)}.primary,.under{display:inline-block;font-weight:600}.primary{background:var(--fg);color:var(--bg);padding:12px var(--l);border:0;text-decoration:none}.under i,.offer i{display:inline-block;transition:transform .22s}.under:hover i,.offer:hover i{transform:translate(3px,-3px)}.actions{display:flex;align-items:center;gap:var(--l);flex-wrap:wrap;margin-top:var(--l)}#intro{position:fixed;inset:0;z-index:9;display:none;place-items:center;pointer-events:none;background:var(--bg);font-size:32px}.intro #intro{display:grid;animation:loader .58s both}@keyframes loader{70%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
 /* Sections */
-.hero{position:relative;isolation:isolate;min-height:100svh;display:flex;align-items:center;padding:calc(var(--bar) + var(--xl)) 0 var(--space);overflow:hidden}.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--glass),transparent 95%)}.hero h1{margin:var(--l) 0}.hero h1 span{display:block;overflow:hidden}.hero h1 em{display:block;font-style:normal;animation:mask .8s cubic-bezier(.16,1,.3,1) both}.hero h1 span+span em{animation-delay:.12s}.intro .hero h1 em{animation-delay:.4s}@keyframes mask{from{transform:translateY(110%)}}.summary{max-width:59ch;font-size:clamp(16px,1.5vw,23px)}.hero-foot{position:absolute;bottom:var(--l);left:var(--pad);display:flex;justify-content:space-between;gap:var(--s);border-top:1px solid var(--rule);padding-top:var(--s)}.hero-foot span:last-child{text-align:right}
+.hero{position:relative;isolation:isolate;min-height:min(100svh,56rem);display:flex;align-items:center;padding:calc(var(--bar) + clamp(18px,3svh,32px)) 0 max(76px,var(--space));overflow:hidden}.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--glass),transparent 95%)}.hero h1{margin:var(--l) 0}.hero h1 span{display:block;overflow:hidden}.hero h1 em{display:block;font-style:normal;animation:mask .8s cubic-bezier(.16,1,.3,1) both}.hero h1 span+span em{animation-delay:.12s}.intro .hero h1 em{animation-delay:.4s}@keyframes mask{from{transform:translateY(110%)}}.summary{max-width:59ch;font-size:clamp(16px,1.5vw,23px)}.hero-foot{position:absolute;bottom:var(--l);left:var(--pad);display:flex;justify-content:space-between;gap:var(--s);border-top:1px solid var(--rule);padding-top:var(--s)}.hero-foot span:last-child{text-align:right}
 .pin{align-items:center}.step{border-left:1px solid var(--rule);padding-left:var(--m);margin-bottom:var(--m)}.step h3{margin:0 0 var(--s)}.diagram svg{width:100%;max-height:65svh}.plane path{fill:var(--panel);stroke:var(--soft);stroke-width:1}.plane .trace{fill:none;stroke:var(--accent)}.plane circle{fill:var(--fg)}.plane.on .lift{filter:drop-shadow(0 0 5px var(--accent))}.plane.on path:first-child{stroke:var(--accent)}.tiles{margin-top:var(--xl)}.tiles article,.stack article{padding:var(--l) 0;border-top:1px solid var(--rule)}.offers{gap:1px;background:var(--rule);border:1px solid var(--rule);align-items:start}.offer{background:var(--panel);position:relative}.offer:hover,.offer:focus-within{background:radial-gradient(280px circle at var(--x,50%) var(--y,50%),var(--spot),transparent),var(--panel)}.offer summary{padding:var(--l);min-height:165px}.offer strong{display:block;max-width:24ch;margin-top:var(--m);font-size:clamp(22px,2.2vw,38px);line-height:1.15;font-weight:500}.offer i{position:absolute;right:var(--m);top:var(--m)}.drawer{padding:0 var(--l) var(--l)}.drawer ol{padding-left:var(--l);font:12px/1.7 var(--mono)}.ticker{position:relative;overflow:hidden;padding:var(--m) 0;border-block:1px solid var(--rule)}.belt{width:max-content;display:flex;animation:ticker 55s linear infinite;font-size:clamp(20px,3vw,48px);letter-spacing:-.04em}.ticker:hover .belt,.paused .belt,.ticker:focus-within .belt{animation-play-state:paused}.ticker button{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);font-size:12px}@keyframes ticker{to{transform:translateX(-50%)}}
 .tabs,.filters{display:flex;flex-wrap:wrap;gap:var(--s);margin-bottom:var(--l)}.tabs a{padding:var(--s) var(--m);text-decoration:none;border:1px solid var(--rule)}.tabs [aria-selected=true],.filters [aria-pressed=true]{background:var(--fg);color:var(--bg)}.industry{border-top:1px solid var(--rule);padding-top:var(--l)}.case,.principle{border-bottom:1px solid var(--rule);padding:var(--m) 0}.case summary,.principle summary{display:flex;justify-content:space-between;gap:var(--m);align-items:center}.case small{white-space:nowrap;color:var(--soft)}.case p,.principle p{margin-top:var(--s)}.counter{color:var(--fg);font-variant-numeric:tabular-nums}.stack article{padding:var(--m);background:var(--panel)}.stack h3{font-size:20px;line-height:1.2}.principle summary{justify-content:flex-start;font-size:clamp(24px,3.5vw,60px);letter-spacing:-.045em}.principle span{font:12px var(--mono)}.principle{position:relative}.principle:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}.principle[open]:after,.principle:hover:after{transform:scaleX(1)}.principle[open] summary,.principle:hover summary{color:var(--accent)}.closing a{display:inline-block;margin-top:var(--l)}form{display:grid;gap:var(--s)}input,textarea{padding:var(--s);width:100%;background:var(--panel);border:1px solid var(--rule);border-bottom-color:var(--soft)}textarea{resize:vertical}form small:empty,#result:empty{display:none}form button{justify-self:start}footer{padding:var(--xl) 0;border-top:1px solid var(--rule)}footer nav{display:grid;gap:var(--s)}.legal{margin-top:var(--xl);padding-top:var(--m);display:flex;justify-content:space-between;border-top:1px solid var(--rule)}.cursor{position:fixed;top:0;left:0;pointer-events:none;z-index:10;display:none;border-radius:100%}.ring{width:26px;height:26px;border:1px solid var(--soft)}.dot{width:4px;height:4px;background:var(--fg)}
-@media(min-width:768px){.tiles article,.offers .offer,.stack article{grid-column:span 6}.foot-grid>*{grid-column:span 4}.closing{grid-column:span 7}form{grid-column:span 5}.story-copy{grid-column:span 6}.diagram{grid-column:span 6}.pin{min-height:70svh}.enhanced .step:not(.active){display:none}.stack article{grid-column:span 4}}
+@media(min-width:768px){.tiles article,.offers .offer,.stack article{grid-column:span 6}.foot-grid>*{grid-column:span 4}.closing{grid-column:span 7}form{grid-column:span 5}.story-copy{grid-column:span 6}.diagram{grid-column:span 6}.pin{min-height:0}.enhanced .step:not(.active){display:none}.stack article{grid-column:span 4}}
 @media(min-width:1024px){.desktop{display:flex;align-items:center;gap:var(--l)}.desktop a,.desktop button{font:14px var(--sans);text-decoration:none}.desktop button{border:0;background:none}.bar [aria-controls=mobile]{display:none}.mega a{grid-column:span 3}.hero .lead{grid-column:span 11}.tiles article{grid-column:span 3}.stack article{grid-column:span 3}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#intro,.cursor{display:none!important}.hero h1 em{transform:none}}
 /* Long runway only while the sticky storytelling mode is active. */
-.story.enhanced{height:320svh}.story.enhanced .pin{position:sticky;top:0;min-height:100svh}.lift{transform-box:fill-box;transform-origin:center}
+.story.enhanced{height:calc(100svh + clamp(900px,175svh,1450px))}.story.enhanced .pin{position:sticky;top:0;min-height:100svh}.lift{transform-box:fill-box;transform-origin:center}
 @media(max-width:420px){.bar{gap:var(--s)}.hero h1{font-size:clamp(48px,12.3vw,54px)}.hero-foot{font-size:9px}.actions{gap:var(--m)}}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .kpi{display:flex;align-items:baseline;gap:var(--m);margin:var(--l) 0;color:var(--soft)}.kpi strong{font-size:clamp(36px,4.5vw,72px);line-height:1;letter-spacing:-.055em;color:var(--fg)}
+
+/* ===== Enhancement layer ===== */
+header.landing-only:not(:focus-within){transform:translateY(-100%);pointer-events:none}
+.tiles article{position:relative;transform-style:preserve-3d}.tiles article:before{content:"";position:absolute;top:-1px;left:0;right:0;height:1px;background:var(--accent);transform:scaleX(var(--line,1));transform-origin:left}
+.tabs,.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:var(--m);margin-bottom:var(--xl);perspective:1400px}
+.m3d{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--s);min-height:clamp(118px,min(12vw,20svh),162px);padding:var(--l);text-align:left;text-decoration:none;background:var(--bg);color:var(--fg);border:1px solid var(--fg);box-shadow:6px 6px 0 var(--rule);transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(var(--lift,0px));transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s,background .4s,color .4s;font:600 clamp(15px,1.6vw,22px)/1.15 var(--sans);letter-spacing:-.01em;text-transform:none}
+.m3d:hover{--lift:14px;box-shadow:10px 10px 0 var(--rule)}
+.m3d[aria-selected=true],.m3d[aria-pressed=true]{background:var(--fg);color:var(--bg);--lift:26px;box-shadow:10px 10px 0 var(--accent),20px 20px 40px rgb(0 0 0/.25)}
+.m3d:before{content:attr(data-no);font:11px var(--mono);letter-spacing:.14em;opacity:.65;transform:translateZ(18px)}
+.m3d-ico{position:absolute;right:var(--l);top:var(--l);width:clamp(44px,5vw,72px);transform:translateZ(46px)}
+.m3d-ico svg{width:100%;height:auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block}
+.m3d[aria-selected=true] .m3d-ico svg,.m3d[aria-pressed=true] .m3d-ico svg{animation:spin3d 3.6s ease-in-out infinite alternate}
+@keyframes spin3d{from{transform:rotateY(-28deg) rotateX(8deg)}to{transform:rotateY(28deg) rotateX(-8deg)}}
+.m3d-txt{transform:translateZ(30px)}
+.industry,.stack article{transform-origin:50% 0}
+.stack article{transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s}.stack article:hover{box-shadow:0 0 0 1px var(--fg),8px 8px 0 var(--rule)}
+#stack-count{margin:calc(var(--m)*-1) 0 var(--l)}
+.cta{margin-top:var(--l);display:block;background:var(--fg);color:var(--bg);border:0;padding:14px var(--l);font-weight:600;cursor:pointer;position:relative}
+.cta:after{content:"";position:absolute;inset:-6px;border:1px solid var(--accent);animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{opacity:.9;transform:scale(.96)}to{opacity:0;transform:scale(1.08)}}
+form[hidden]{display:none!important}
+
+/* ===== Round 2 ===== */
+#network{display:none}
+.hero:after{background:linear-gradient(90deg,rgb(255 255 255/.9),rgb(255 255 255/.45) 65%,transparent)}
+.diagram svg .side{fill:#ececec}.plane .side{fill:#ececec}
+.plane .pil path{fill:none;stroke:var(--soft)}.pil{transform-box:fill-box;transform-origin:50% 100%}
+.ground path{fill:var(--panel);stroke:var(--soft)}.ground .side{fill:#e4e4e4}
+.roof{opacity:0;transform:translateY(-16px);transition:opacity .9s .1s,transform .9s cubic-bezier(.16,1,.3,1) .1s}
+.done .roof{opacity:1;transform:none}.roof path{fill:none;stroke:var(--accent);stroke-width:1.5}.roof circle{fill:var(--accent);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.offers{display:block!important;background:none;border:0;counter-reset:o}
+.offer{counter-increment:o;position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);align-items:start;padding:clamp(18px,min(2.8vw,4svh),36px);margin-bottom:clamp(16px,3svh,28px);min-height:0;border:1px solid var(--fg);background:var(--bg)!important;overflow:hidden;transform-origin:50% 0;box-shadow:0 -24px 48px rgb(0 0 0/.07)}
+.offer:after{content:counter(o,decimal-leading-zero);position:absolute;right:var(--l);bottom:-.16em;font-size:clamp(120px,18vw,290px);line-height:1;font-weight:700;color:transparent;-webkit-text-stroke:1px var(--rule);pointer-events:none}
+.offer strong{max-width:14ch;margin-top:var(--m);font-size:clamp(28px,3.6vw,60px);line-height:1.05;font-weight:500}
+.offer i{display:none}
+.offer .drawer{padding:0;position:relative;z-index:1}.offer .drawer>.label{margin-bottom:0}
+.drawer ol{display:flex;flex-wrap:wrap;gap:var(--s);list-style:none;padding:0;margin-top:var(--l);counter-reset:s}
+.drawer ol li{counter-increment:s;border:1px solid var(--rule);background:var(--panel);padding:8px var(--m)}.drawer ol li:before{content:counter(s) " → ";color:var(--accent)}
+@media(max-width:767px){.offer{grid-template-columns:1fr;min-height:0}}
+@media(min-width:768px){.offer{position:sticky;top:calc(var(--bar) + 24px + var(--i,0)*22px)}}
+/* Four cards always form complete rows as the browser is resized or zoomed. */
+#principles{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,1.5vw,24px)}
+@media(min-width:38rem){#principles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:64rem){#principles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#principles>.label,#principles>h2{grid-column:1/-1}#principles h2{margin:0 0 clamp(2px,1svh,12px)}
+.principle{min-width:0;border:1px solid var(--fg);padding:clamp(18px,1.85vw,32px);min-height:0;background:var(--bg);overflow:hidden;box-shadow:8px 8px 0 var(--rule);transition:background .5s,color .5s,transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s}
+.principle:hover{background:var(--fg);color:var(--bg);transform:translateY(-8px);box-shadow:12px 12px 0 var(--accent)}
+.principle summary{flex-direction:column;align-items:flex-start;gap:clamp(8px,1.5svh,16px);pointer-events:none;font-size:clamp(23px,2.15vw,38px);line-height:1.05}
+.principle[open] summary,.principle[open]:hover summary{color:inherit}
+.principle summary span{font:700 clamp(24px,2.5vw,40px)/1 var(--sans);color:transparent;-webkit-text-stroke:1px var(--soft);letter-spacing:-.04em}
+.principle p{margin-top:clamp(10px,1.8svh,18px);color:inherit;opacity:.72;max-width:36ch}
+
+.principle:hover summary span{-webkit-text-stroke-color:var(--bg)}
+.section h2,.story h2{margin-block:clamp(8px,1.5svh,16px) clamp(16px,3svh,32px)}
+.offer:last-child{margin-bottom:0}
+.tabs,.filters{margin-bottom:clamp(20px,3.8svh,36px)}
+#ontology:has(.enhanced){padding-block-start:0}
+footer{padding-block:clamp(24px,4svh,40px)}.legal{margin-top:clamp(20px,3.6svh,36px)}
+@media(min-width:768px) and (max-height:640px){.offer{position:relative;top:auto}}
+
+/* Fade the section at its boundary. Keep sticky ancestors untransformed. */
+main.section-motion>section:not(.hero){position:relative;opacity:var(--edge-ink,1)}
+main.section-motion>.hero>.grid{opacity:var(--edge-ink,1)}
+main.section-motion>section:not(.hero)::before{
+  content:"";position:absolute;inset:-1px 0 auto;height:1px;
+  pointer-events:none;background:var(--accent);opacity:.55;
+  transform-origin:left;transform:scaleX(var(--edge-rule,1))
+}
+.section-motion :is(.hero .lead,.story-copy>h2,.section>h2,.section>.label,.closing,.principle){
+  translate:0 var(--edge-rise,0px)
+}
+@media(prefers-reduced-motion:reduce){
+  main.section-motion>section,main.section-motion>.hero>.grid{opacity:1}
+  main.section-motion>section::before{display:none}
+  .section-motion :is(.hero .lead,.story-copy>h2,.section>h2,.section>.label,.closing,.principle){translate:none}
+}
 </style></head><body><a class="skip" href="#main">Skip to content</a>
 <div id="intro" aria-hidden="true">Centillion Labs</div>
 <header>
@@ -30,7 +107,7 @@ header{position:fixed;inset:0 0 auto;z-index:7;transition:transform .24s,backgro
 <nav id="mobile" aria-label="Mobile navigation" hidden><a href="#overview">Overview</a><a href="#ontology">Architecture</a><a href="#systems">Offerings</a><a href="#verticals">Industries</a><a href="#index">Cloud &amp; AI stack</a><a href="#principles">Delivery principles</a><a href="#contact">Contact</a></nav>
 <div class="progress" aria-hidden="true"></div></header>
 <main id="main">
-<section id="overview" class="hero"><canvas id="network" aria-hidden="true"></canvas>
+<section id="overview" class="hero"><canvas id="network" aria-hidden="true"></canvas><canvas id="bricks" aria-hidden="true"></canvas>
 <div class="wrap grid">
 <div class="lead">
 <p class="label">Enterprise data, cloud &amp; AI</p>
@@ -48,31 +125,21 @@ header{position:fixed;inset:0 0 auto;z-index:7;transition:transform .24s,backgro
 <div id="steps">
 <div class="step">
 <h3>Data</h3>
-<p>Connect ERP, clinical, and financial records to production pipelines.</p></div>
+<p>Connect ERP, clinical, and financial records to production pipelines.</p><p>Source systems stay where they are. Centillion lands SAP, clinical, core-banking and ledger data in governed pipelines, with lineage, quality checks and access policies from day one.</p><ul class="chips"><li>SAP / ERP connectors</li><li>Governed pipelines</li><li>Full lineage</li></ul></div>
 <div class="step">
 <h3>Ontology / Semantic layer</h3>
-<p>Describe entities and their relationships in an enterprise ontology.</p></div>
+<p>Describe entities and their relationships in an enterprise ontology.</p><p>Patients, batches, accounts and claims become one shared vocabulary, so analysts, applications and AI agents all work from the same definitions.</p><ul class="chips"><li>Entities</li><li>Relationships</li><li>Actions</li></ul></div>
 <div class="step">
 <h3>Cloud</h3>
-<p>Unify lakehouse storage and cloud-native orchestration.</p></div>
+<p>Unify lakehouse storage and cloud-native orchestration.</p><p>Databricks lakehouse, data mesh and Kubernetes services run across AWS, Azure and GCP, with infrastructure as code and automated CI/CD.</p><ul class="chips"><li>Lakehouse</li><li>Data mesh</li><li>Kubernetes</li></ul></div>
 <div class="step">
 <h3>AI apps</h3>
-<p>Bring governed models and agents into operational workflows.</p></div>
+<p>Bring governed models and agents into operational workflows.</p><p>Governed RAG, custom models and agents sit on top of the ontology, so every answer traces back to a source record.</p><ul class="chips"><li>Governed RAG</li><li>Agents</li><li>Responsible AI</li></ul></div>
 <div class="step">
 <h3>Action</h3>
-<p>Put decisions into practice with access controls and clear ownership.</p></div></div></div>
+<p>Put decisions into practice with access controls and clear ownership.</p><p>Decisions write back into operational systems with role-based access, audit trails and named owners, and value is tracked after launch.</p><ul class="chips"><li>Access control</li><li>Audit trail</li><li>Value tracking</li></ul></div></div></div>
 <div class="diagram">
-<svg viewBox="0 0 480 360" role="img" aria-label="Data, semantic ontology, cloud, AI applications and action shown as five connected layers">
-<g class="plane" transform="translate(0 229)">
-<g class="lift"><path d="M40 38 204 -27 431 30 263 98Z"/><path class="trace" d="m95 36 75 -30 85 21 51 -21 M151 59 l77 -29 106 27"/><circle cx="255" cy="27" r="3"/></g></g>
-<g class="plane" transform="translate(0 186)">
-<g class="lift"><path d="M40 38 204 -27 431 30 263 98Z"/><path class="trace" d="m95 36 75 -30 85 21 51 -21 M151 59 l77 -29 106 27"/><circle cx="255" cy="27" r="3"/></g></g>
-<g class="plane" transform="translate(0 143)">
-<g class="lift"><path d="M40 38 204 -27 431 30 263 98Z"/><path class="trace" d="m95 36 75 -30 85 21 51 -21 M151 59 l77 -29 106 27"/><circle cx="255" cy="27" r="3"/></g></g>
-<g class="plane" transform="translate(0 100)">
-<g class="lift"><path d="M40 38 204 -27 431 30 263 98Z"/><path class="trace" d="m95 36 75 -30 85 21 51 -21 M151 59 l77 -29 106 27"/><circle cx="255" cy="27" r="3"/></g></g>
-<g class="plane" transform="translate(0 57)">
-<g class="lift"><path d="M40 38 204 -27 431 30 263 98Z"/><path class="trace" d="m95 36 75 -30 85 21 51 -21 M151 59 l77 -29 106 27"/><circle cx="255" cy="27" r="3"/></g></g></svg></div></div></div>
+<svg viewBox="0 0 480 390" role="img" aria-label="A building rising floor by floor: data, semantic ontology, cloud, AI applications and action"><g class="ground" transform="translate(0 272)"><path d="M40 38 204 -27 431 30 263 98Z"/><path class="side" d="M40 38 263 98V112L40 52Z"/><path class="side" d="M263 98 431 30V44L263 112Z"/></g><g class="plane" transform="translate(0 229)"><g class="lift"><path d="M40 38 204 -27 431 30 263 98Z"/><path class="side" d="M40 38 263 98V112L40 52Z"/><path class="side" d="M263 98 431 30V44L263 112Z"/><g class="pil"><path d="M40 52V81M263 112V141M431 44V73M151 82V111M347 78V107"/></g><path class="trace" d="m95 36 75 -30 85 21 51 -21 M151 59 l77 -29 106 27"/><circle cx="255" cy="27" r="3"/></g></g><g class="plane" transform="translate(0 186)"><g class="lift"><path d="M40 38 204 -27 431 30 263 98Z"/><path class="side" d="M40 38 263 98V112L40 52Z"/><path class="side" d="M263 98 431 30V44L263 112Z"/><g class="pil"><path d="M40 52V81M263 112V141M431 44V73M151 82V111M347 78V107"/></g><path class="trace" d="m95 36 75 -30 85 21 51 -21 M151 59 l77 -29 106 27"/><circle cx="255" cy="27" r="3"/></g></g><g class="plane" transform="translate(0 143)"><g class="lift"><path d="M40 38 204 -27 431 30 263 98Z"/><path class="side" d="M40 38 263 98V112L40 52Z"/><path class="side" d="M263 98 431 30V44L263 112Z"/><g class="pil"><path d="M40 52V81M263 112V141M431 44V73M151 82V111M347 78V107"/></g><path class="trace" d="m95 36 75 -30 85 21 51 -21 M151 59 l77 -29 106 27"/><circle cx="255" cy="27" r="3"/></g></g><g class="plane" transform="translate(0 100)"><g class="lift"><path d="M40 38 204 -27 431 30 263 98Z"/><path class="side" d="M40 38 263 98V112L40 52Z"/><path class="side" d="M263 98 431 30V44L263 112Z"/><g class="pil"><path d="M40 52V81M263 112V141M431 44V73M151 82V111M347 78V107"/></g><path class="trace" d="m95 36 75 -30 85 21 51 -21 M151 59 l77 -29 106 27"/><circle cx="255" cy="27" r="3"/></g></g><g class="plane" transform="translate(0 57)"><g class="lift"><path d="M40 38 204 -27 431 30 263 98Z"/><path class="side" d="M40 38 263 98V112L40 52Z"/><path class="side" d="M263 98 431 30V44L263 112Z"/><g class="pil"><path d="M40 52V81M263 112V141M431 44V73M151 82V111M347 78V107"/></g><path class="trace" d="m95 36 75 -30 85 21 51 -21 M151 59 l77 -29 106 27"/><circle cx="255" cy="27" r="3"/></g></g><g class="roof"><path d="M234 92V28M214 40l20-12 20 12"/><circle cx="234" cy="24" r="4"/></g></svg></div></div></div>
 <div class="tiles">
 <article>
 <div class="label">CENTILLION FOUNDRY &amp; AIP</div>
@@ -80,33 +147,33 @@ header{position:fixed;inset:0 0 auto;z-index:7;transition:transform .24s,backgro
 <p>Centillion builds production-grade applications on Palantir Foundry &amp; AIP—designing scalable data pipelines, enterprise ontologies, models, and operational apps that hold up under mission-critical loads.</p>
 <ul class="chips">
 <li>CENTILLION ONTOLOGY: LIVE</li>
-<li>PIPELINES: PRODUCTION-GRADE</li></ul><a href="#off-01">View offering-01</a></article>
+<li>PIPELINES: PRODUCTION-GRADE</li></ul></article>
 <article>
 <div class="label">CENTILLION DATA &amp; CLOUD ARCH</div>
 <h3>Lakehouse &amp; data mesh</h3>
 <p>Centillion architects cloud-native Databricks Lakehouses, Modern Data Meshes, Knowledge Graphs, and Kubernetes microservices across AWS, Azure, and GCP.</p>
 <ul class="chips">
 <li>DATABRICKS + K8S: ACTIVE</li>
-<li>DATA MESH: FEDERATED</li></ul><a href="#off-02">View offering-02</a></article>
+<li>DATA MESH: FEDERATED</li></ul></article>
 <article>
 <div class="label">CENTILLION AI &amp; GENAI SYSTEMS</div>
 <h3>Agentic &amp; rag execution</h3>
 <p>Centillion translates AI strategy into execution-ready roadmaps—deploying custom ML, governed RAG, Knowledge Graphs, and Responsible GenAI agents for Pharma and BFSI.</p>
 <ul class="chips">
 <li>RESPONSIBLE AI: ENFORCED</li>
-<li>PATH: PRODUCTION</li></ul><a href="#off-03">View offering-03</a></article>
+<li>PATH: PRODUCTION</li></ul></article>
 <article>
 <div class="label">CENTILLION GOVERNANCE &amp; ENABLEMENT</div>
 <h3>Finops &amp; team acceleration</h3>
 <p>Centillion establishes enterprise access control, FinOps, project intake, and value tracking while pairing hands-on delivery with structured knowledge transfer and CTO-as-a-Service.</p>
 <ul class="chips">
 <li>FINOPS: CONTROLLED</li>
-<li>OWNERSHIP: INTERNALIZED</li></ul><a href="#off-04">View offering-04</a></article></div></div></section>
+<li>OWNERSHIP: INTERNALIZED</li></ul></article></div></div></section>
 <section id="systems" class="wrap section">
 <p class="label">Service portfolio</p>
 <h2>Centillion offerings</h2>
 <div class="offers">
-<details id="off-01" class="offer"><summary><span class="label">01 / PRODUCTION</span><strong>Centillion Foundry &amp; AIP Deployment</strong><i aria-hidden="true">↗</i></summary>
+<article id="off-01" class="offer"><div class="o-head"><span class="label">01 / PRODUCTION</span><strong>Centillion Foundry &amp; AIP Deployment</strong><i aria-hidden="true">↗</i></div>
 <div class="drawer">
 <p class="label">CENTILLION // 01 — FOUNDRY &amp; AIP</p>
 <h3>Production ontology engineering</h3>
@@ -121,8 +188,8 @@ header{position:fixed;inset:0 0 auto;z-index:7;transition:transform .24s,backgro
 <li>SAP / PHARMA / BFSI SOURCES</li>
 <li>CENTILLION PIPELINES</li>
 <li>SEMANTIC ONTOLOGY</li>
-<li>PRODUCTION AIP APPS</li></ol></div></details>
-<details id="off-02" class="offer"><summary><span class="label">02 / PRODUCTION</span><strong>Centillion Modern Data Architecture &amp; Databricks</strong><i aria-hidden="true">↗</i></summary>
+<li>PRODUCTION AIP APPS</li></ol></div></article>
+<article id="off-02" class="offer"><div class="o-head"><span class="label">02 / PRODUCTION</span><strong>Centillion Modern Data Architecture &amp; Databricks</strong><i aria-hidden="true">↗</i></div>
 <div class="drawer">
 <p class="label">CENTILLION // 02 — DATA &amp; CLOUD ARCHITECTURE</p>
 <h3>Lakehouse, data mesh &amp; kubernetes</h3>
@@ -138,8 +205,8 @@ header{position:fixed;inset:0 0 auto;z-index:7;transition:transform .24s,backgro
 <li>MULTI-CLOUD INGEST</li>
 <li>DELTA LAKEHOUSE</li>
 <li>KNOWLEDGE GRAPH</li>
-<li>CLOUD-NATIVE APPS</li></ol></div></details>
-<details id="off-03" class="offer"><summary><span class="label">03 / ACTIVE</span><strong>Centillion Data, GenAI &amp; Strategy</strong><i aria-hidden="true">↗</i></summary>
+<li>CLOUD-NATIVE APPS</li></ol></div></article>
+<article id="off-03" class="offer"><div class="o-head"><span class="label">03 / ACTIVE</span><strong>Centillion Data, GenAI &amp; Strategy</strong><i aria-hidden="true">↗</i></div>
 <div class="drawer">
 <p class="label">CENTILLION // 03 — DATA &amp; AI STRATEGY</p>
 <h3>Execution roadmaps &amp; responsible ai</h3>
@@ -154,8 +221,8 @@ header{position:fixed;inset:0 0 auto;z-index:7;transition:transform .24s,backgro
 <li>AMBITION AUDIT</li>
 <li>FEASIBILITY &amp; COMPLIANCE</li>
 <li>AGENTIC RAG ARCHITECTURE</li>
-<li>PRODUCTION ROI</li></ol></div></details>
-<details id="off-04" class="offer"><summary><span class="label">04 / ENFORCED</span><strong>Centillion Platform Enablement &amp; Governance</strong><i aria-hidden="true">↗</i></summary>
+<li>PRODUCTION ROI</li></ol></div></article>
+<article id="off-04" class="offer"><div class="o-head"><span class="label">04 / ENFORCED</span><strong>Centillion Platform Enablement &amp; Governance</strong><i aria-hidden="true">↗</i></div>
 <div class="drawer">
 <p class="label">CENTILLION // 04 — ENABLEMENT &amp; GOVERNANCE</p>
 <h3>Enterprise scale, finops &amp; ownership</h3>
@@ -170,7 +237,7 @@ header{position:fixed;inset:0 0 auto;z-index:7;transition:transform .24s,backgro
 <li>PROJECT INTAKE</li>
 <li>ACCESS &amp; RBAC</li>
 <li>FINOPS GUARDRAILS</li>
-<li>VALUE TRACKING</li></ol></div></details></div></section>
+<li>VALUE TRACKING</li></ol></div></article></div></section>
 <div class="ticker">
 <div class="belt" aria-hidden="true"><span>Foundry &nbsp; / &nbsp; Ontology SDK &nbsp; / &nbsp; Databricks &nbsp; / &nbsp; Knowledge graphs &nbsp; / &nbsp; Cloud-native AI &nbsp; / &nbsp; </span><span>Foundry &nbsp; / &nbsp; Ontology SDK &nbsp; / &nbsp; Databricks &nbsp; / &nbsp; Knowledge graphs &nbsp; / &nbsp; Cloud-native AI &nbsp; / &nbsp; </span><span>Foundry &nbsp; / &nbsp; Ontology SDK &nbsp; / &nbsp; Databricks &nbsp; / &nbsp; Knowledge graphs &nbsp; / &nbsp; Cloud-native AI &nbsp; / &nbsp; </span><span>Foundry &nbsp; / &nbsp; Ontology SDK &nbsp; / &nbsp; Databricks &nbsp; / &nbsp; Knowledge graphs &nbsp; / &nbsp; Cloud-native AI &nbsp; / &nbsp; </span></div><button id="motion" type="button" aria-pressed="false">Pause motion</button></div>
 <section id="verticals" class="wrap section">
@@ -284,19 +351,19 @@ header{position:fixed;inset:0 0 auto;z-index:7;transition:transform .24s,backgro
 <section id="principles" class="wrap section">
 <p class="label">Delivery principles</p>
 <h2>From ambition to production execution</h2>
-<details class="principle"><summary><span>01</span>Centillion Execution</summary>
+<details open class="principle"><summary><span>01</span>Centillion Execution</summary>
 <p>Moving organizations from ambition to production execution across Pharma, BFSI &amp; Enterprise ERP</p></details>
-<details class="principle"><summary><span>02</span>Centillion Architecture</summary>
+<details open class="principle"><summary><span>02</span>Centillion Architecture</summary>
 <p>Unifying Palantir Foundry/AIP, Databricks Lakehouse, Data Mesh &amp; Cloud-Native Kubernetes</p></details>
-<details class="principle"><summary><span>03</span>Centillion Ownership</summary>
+<details open class="principle"><summary><span>03</span>Centillion Ownership</summary>
 <p>Hands-on engineering delivery paired with structured internal capability transfer</p></details>
-<details class="principle"><summary><span>04</span>Centillion Governance</summary>
+<details open class="principle"><summary><span>04</span>Centillion Governance</summary>
 <p>Enterprise-wide access control, FinOps guardrails, project intake &amp; value tracking</p></details></section>
 <section id="contact" class="wrap section grid">
 <div class="closing">
 <p class="label">Initiate Centillion engagement</p>
 <h2>Work with Centillion.</h2>
-<p>Move from ambition to production execution with Centillion’s Palantir, Databricks, Cloud &amp; AI architects.</p><a href="mailto:connect@centillionlabs.com">connect@centillionlabs.com</a></div>
+<p>Move from ambition to production execution with Centillion’s Palantir, Databricks, Cloud &amp; AI architects.</p><a href="mailto:connect@centillionlabs.com">connect@centillionlabs.com</a><button type="button" id="cta" class="cta" hidden>Click here to start the conversation <i>→</i></button></div>
 <form novalidate>
 <p class="label">Demo inquiry · local preview</p>
 <label for="name">Name</label>
@@ -308,8 +375,8 @@ header{position:fixed;inset:0 0 auto;z-index:7;transition:transform .24s,backgro
 <p id="result" role="status"></p></form></section></main>
 <footer class="wrap">
 <div class="foot-grid"><strong class="brand">Centillion Labs</strong>
-<nav aria-label="Explore"><a href="#overview">Overview</a><a href="#ontology">Architecture</a><a href="#systems">Offerings</a><a href="#verticals">Industries</a></nav>
-<nav aria-label="Company"><a href="#index">Cloud &amp; AI stack</a><a href="#principles">Delivery principles</a><a href="#contact">Contact</a></nav></div>
+
+</div>
 <div class="legal"><span>© 2026 Centillion Labs</span><a href="#overview">Back to the front page</a></div></footer>
 <div class="cursor dot"></div>
 <div class="cursor ring"></div>
@@ -452,10 +519,12 @@ function drawStory(p){
   steps.forEach((step,i)=>step.classList.toggle('active',i===current));
   planes.forEach((g,i)=>{
     const t=clamp(1+p*5-i);
-    g.style.opacity=String(.13+.87*t);
-    $('.lift',g).style.transform='translateY('+((1-t)*-26)+'px)';
+    g.style.opacity=String(t);
+    $('.lift',g).style.transform='translateY('+((1-t)*-90)+'px)';
+    const pil=$('.pil',g);if(pil)pil.style.transform='scaleY('+t+')';
     g.classList.toggle('on',i===current);
   });
+  $('.diagram svg').classList.toggle('done',p>.94);
 }
 function fallbackStory(){
   if(!nativeStory)return;
@@ -466,7 +535,7 @@ function setupStory(){
   const enable=wide.matches&&fx();
   story.classList.toggle('enhanced',enable);
   if(!enable){
-    planes.forEach(g=>{g.style.opacity='1';$('.lift',g).style.transform='';g.classList.remove('on')});return;
+    planes.forEach(g=>{g.style.opacity='1';$('.lift',g).style.transform='';const q=$('.pil',g);if(q)q.style.transform='';g.classList.remove('on')});$('.diagram svg').classList.add('done');return;
   }
   drawStory(0);
   if(window.gsap&&window.ScrollTrigger){
@@ -544,7 +613,7 @@ const reveal=new IntersectionObserver(entries=>entries.forEach(({target,isInters
   if(fx())target.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],
     {duration:450,delay:(Array.from(target.parentNode.children).indexOf(target)%4)*35,fill:'backwards',easing:'ease-out'});
 }));
-all('.section h2,.tiles article,.offer').forEach(el=>reveal.observe(el));
+all('.offer').forEach(el=>reveal.observe(el));
 const dot=$('.dot'),ring=$('.ring');
 function hideCursor(){dot.style.display=ring.style.display='none'}
 addEventListener('pointermove',e=>{
@@ -557,7 +626,40 @@ all('.magnet').forEach(el=>{
   el.addEventListener('pointermove',e=>{if(!fine.matches||!fx())return;const r=el.getBoundingClientRect();el.style.translate=((e.clientX-r.left-r.width/2)*.08)+'px '+((e.clientY-r.top-r.height/2)*.12)+'px'});
   el.addEventListener('pointerleave',()=>el.style.translate='');
 });
+// Both edges use the same scroll position, so reversing direction reverses
+// the transition immediately. Tall sections stay fully visible through the middle.
+const main=$('main'), sections=all('main > section');
+let edgeFrame=0;
+function paintSectionEdges(){
+  edgeFrame=0;
+  if(!fx())return;
+  const view=document.documentElement.clientHeight;
+  const band=Math.min(190,view*.24);
+  if(!band)return;
+  const bounds=sections.map(section=>section.getBoundingClientRect());
+  bounds.forEach((box,i)=>{
+    if(box.bottom<0||box.top>view)return;
+    const fromBelow=view-box.top,fromAbove=box.bottom;
+    const progress=clamp(Math.min(fromBelow,fromAbove)/band);
+    const edge=(1-progress)**2;
+    const style=sections[i].style;
+    style.setProperty('--edge-ink',String(1-.5*edge));
+    style.setProperty('--edge-rise',((fromBelow<fromAbove?1:-1)*22*edge).toFixed(2)+'px');
+    style.setProperty('--edge-rule',String(1-edge));
+  });
+}
+function queueSectionEdges(){
+  if(fx()&&!edgeFrame)edgeFrame=requestAnimationFrame(paintSectionEdges);
+}
+addEventListener('scroll',queueSectionEdges,{passive:true});
+addEventListener('resize',queueSectionEdges,{passive:true});
+if(window.ResizeObserver){
+  const resizedSections=new ResizeObserver(queueSectionEdges);
+  sections.forEach(section=>resizedSections.observe(section));
+}
 function syncMotion(){
+  main.classList.toggle('section-motion',fx());
+  queueSectionEdges();
   document.body.classList.toggle('paused',!fx());
   $('#motion').textContent=paused?'Resume motion':'Pause motion';
   $('#motion').setAttribute('aria-pressed',String(paused));$('#motion').hidden=motion.matches;
@@ -580,4 +682,196 @@ form.onsubmit=e=>{
   $('#result').textContent='Demo complete. Your inquiry passed validation and stays in this browser session.';
 };
 })();
-</script></body></html>
+</script>
+<script>
+addEventListener('load',()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),all=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('paused');
+const fine=matchMedia('(hover:hover) and (pointer:fine)');
+const EASE='cubic-bezier(.16,1,.3,1)';
+// Tunable constants
+const FAST_PX_PER_MS=3.5, FAST_WINDOW=700, DWELL_MS=1000, RETURN_SECS=1.6, THANKS_MS=1600;
+const hasGsap=!!(window.gsap&&window.ScrollTrigger);
+if(hasGsap)gsap.registerPlugin(ScrollTrigger);
+
+// Header links only on the landing page
+const header=$('header');
+function landingOnly(){header.classList.toggle('landing-only',$('#overview').getBoundingClientRect().bottom<innerHeight*.15)}
+addEventListener('scroll',landingOnly,{passive:true});landingOnly();
+
+// 3D option cards
+const I={
+all:'<rect x="6" y="6" width="15" height="15"/><rect x="27" y="6" width="15" height="15"/><rect x="6" y="27" width="15" height="15"/><rect x="27" y="27" width="15" height="15"/>',
+data:'<ellipse cx="24" cy="11" rx="15" ry="6"/><path d="M9 11v26c0 3 7 6 15 6s15-3 15-6V11M9 24c0 3 7 6 15 6s15-3 15-6"/>',
+cloud:'<path d="M14 38a9 9 0 010-18 12 12 0 0123 2 8 8 0 01-2 16z"/>',
+ai:'<rect x="12" y="12" width="24" height="24"/><rect x="18" y="18" width="12" height="12"/><path d="M18 5v7M24 5v7M30 5v7M18 36v7M24 36v7M30 36v7M5 18h7M5 24h7M5 30h7M36 18h7M36 24h7M36 30h7"/>',
+governance:'<path d="M24 4l16 6v12c0 10-7 17-16 22C15 39 8 32 8 22V10z"/><path d="M17 24l5 5 9-10"/>',
+pharma:'<path d="M16 5c24 13-24 25 0 38M32 5c-24 13 24 25 0 38"/><path d="M19 14h10M17 24h14M19 34h10"/>',
+bfsi:'<path d="M5 43h38M10 43V27M20 43V17M30 43V23M40 43V9"/><path d="M7 21l13-10 10 6 13-10"/>',
+enterprise:'<path d="M24 4l15 8v17l-15 9-15-9V12z"/><path d="M9 12l15 9 15-9M24 21v17"/>'};
+function model(el,i,key,pressed){
+  const t=el.textContent.trim();
+  el.classList.add('m3d');
+  el.setAttribute('data-no','0'+(i+1));el.innerHTML='<span class="m3d-ico"><svg viewBox="0 0 48 48" aria-hidden="true">'+(I[key]||I.all)+'</svg></span><span class="m3d-txt">'+t+'</span>';
+}
+function tilt(el,max=9){
+  el.addEventListener('pointermove',e=>{if(!fine.matches||reduced())return;const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--ry',(px*max*2)+'deg');el.style.setProperty('--rx',(-py*max*2)+'deg')});
+  el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')});
+}
+const tabs=all('.tabs a'),panels=all('.industry');
+tabs.forEach((a,i)=>{model(a,i,['pharma','bfsi','enterprise'][i]);tilt(a)});
+const fbtn=all('.filters button');
+fbtn.forEach((b,i)=>{model(b,i,b.textContent.trim().toLowerCase());tilt(b)});
+all('.stack article').forEach(c=>tilt(c,5));
+
+// Popup animation for the selected industry
+function popPanel(p){
+  if(reduced()||!p)return;
+  p.animate([{opacity:0,transform:'perspective(1200px) rotateX(-16deg) translateY(50px) scale(.96)'},{opacity:1,transform:'none'}],{duration:900,easing:EASE});
+  [...p.children].forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:750,delay:180+i*70,fill:'backwards',easing:EASE}));
+}
+tabs.forEach((a,i)=>a.addEventListener('click',()=>popPanel(panels[i])));
+
+// Popup animation + live count for stack filters
+const cards=all('.stack article');
+const count=document.createElement('p');count.id='stack-count';count.className='label';count.setAttribute('aria-live','polite');
+$('.filters').after(count);
+function updateCount(){const n=cards.filter(c=>!c.hidden).length;count.textContent=n+' capabilities'}
+fbtn.forEach(b=>b.addEventListener('click',()=>{
+  if(hasGsap){gsap.killTweensOf(cards);gsap.set(cards,{clearProps:'opacity,transform'})}
+  updateCount();
+  if(reduced())return;
+  cards.filter(c=>!c.hidden).forEach((c,i)=>c.animate([{opacity:0,transform:'perspective(900px) rotateY(-40deg) translateY(36px) scale(.9)'},{opacity:1,transform:'none'}],{duration:850,delay:i*70,fill:'backwards',easing:EASE}));
+}));
+updateCount();
+
+// Scroll animations across the whole site
+if(hasGsap&&!reduced()){
+  const once=(trigger,start='top 86%')=>({trigger,start,toggleActions:'play none none none'});
+  all('.ticker').forEach(t=>gsap.from(t,{opacity:0,scaleX:.9,duration:1.2,ease:'expo.out',scrollTrigger:once(t,'top 92%')}));
+  // four offering tiles, one by one
+  const tiles=all('.tiles article');
+  if(tiles.length){
+    gsap.set(tiles,{opacity:0,y:70,rotateX:-18,transformPerspective:1000,'--line':0});
+    gsap.timeline({scrollTrigger:{trigger:'.tiles',start:'top 80%',toggleActions:'play none none none'}})
+      .to(tiles,{opacity:1,y:0,rotateX:0,'--line':1,duration:1.2,ease:'expo.out',stagger:.55,clearProps:'transform'});
+  }
+  // stack cards reveal as they scroll in
+  gsap.set(cards,{opacity:0});
+  ScrollTrigger.batch(cards,{start:'top 94%',once:true,onEnter:b=>gsap.fromTo(b,{opacity:0,y:50,rotateX:-20,transformPerspective:900},{opacity:1,y:0,rotateX:0,duration:1,stagger:.08,ease:'expo.out',clearProps:'transform,opacity'})});
+  ScrollTrigger.refresh();
+}
+
+// Work with Centillion: dwell to open, fast scroll returns to top
+const contact=$('#contact'),form=$('form',contact),cta=$('#cta');
+form.hidden=true;
+let tw=null,timer=null,opened=false,fastUntil=0,lastY=scrollY,lastT=performance.now();
+function glide(y,secs){
+  if(!hasGsap||reduced()){scrollTo(0,y);return}
+  tw&&tw.kill();const o={y:scrollY};
+  tw=gsap.to(o,{y,duration:secs,ease:'power3.inOut',onUpdate:()=>scrollTo(0,o.y),onComplete:()=>tw=null});
+}
+['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,()=>{if(tw){tw.kill();tw=null}},{passive:true}));
+addEventListener('scroll',()=>{
+  const now=performance.now(),dt=now-lastT;
+  if(dt>0&&!tw){const v=Math.abs(scrollY-lastY)/dt;if(v>FAST_PX_PER_MS&&dt<120)fastUntil=now+FAST_WINDOW}
+  lastY=scrollY;lastT=now;
+},{passive:true});
+function popCta(){
+  if(opened||!cta.hidden)return;cta.hidden=false;
+  if(!reduced())cta.animate([{opacity:0,transform:'translateY(24px) scale(.9)'},{opacity:1,transform:'none'}],{duration:800,easing:EASE});
+}
+function openForm(){
+  if(opened)return;opened=true;clearTimeout(timer);cta.hidden=true;form.hidden=false;
+  if(!reduced()){
+    form.animate([{opacity:0,transform:'perspective(1200px) rotateX(-14deg) translateY(60px)'},{opacity:1,transform:'none'}],{duration:1000,easing:EASE});
+    [...form.children].forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:700,delay:250+i*60,fill:'backwards',easing:EASE}));
+  }
+}
+cta.addEventListener('click',openForm);
+new IntersectionObserver(([e])=>{
+  clearTimeout(timer);
+  if(e.intersectionRatio<.25){return}
+  if(performance.now()<fastUntil){timer=setTimeout(()=>glide(0,RETURN_SECS),350);return}
+  if(e.intersectionRatio>=.5){popCta();timer=setTimeout(()=>{if(performance.now()>=fastUntil)openForm()},DWELL_MS)}
+},{threshold:[.25,.5]}).observe(contact);
+form.addEventListener('submit',()=>{
+  if(!$('#result').textContent)return;
+  setTimeout(()=>{form.reset();$('#result').textContent='';form.hidden=true;opened=false;glide(0,RETURN_SECS)},THANKS_MS);
+});
+});
+</script>
+
+<script>
+addEventListener('load',()=>{
+const $=(s,r=document)=>r.querySelector(s),all=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('paused');
+// Offerings: stacking cards
+const offs=all('.offer');offs.forEach((o,i)=>o.style.setProperty('--i',i));
+if(window.gsap&&window.ScrollTrigger&&!reduced()&&matchMedia('(min-width:768px)').matches){
+  offs.forEach((o,i)=>{const n=offs[i+1];if(!n)return;gsap.to(o,{scale:.94,ease:'none',scrollTrigger:{trigger:n,start:'top 85%',end:'top 25%',scrub:true}})});
+  ScrollTrigger.refresh();
+}
+// Hero: moving brick wall that parts around the cursor and gathers on press
+const bc=$('#bricks'),bx=bc.getContext('2d'),hero=$('#overview');
+const GAP=6;let BW,BH,cols,rows,st,rowOff,W,H,px=-9999,py=-9999,down=false,raf=0,vis=true,last=0;
+function bsize(){
+  const d=Math.min(devicePixelRatio||1,2);W=bc.clientWidth;H=bc.clientHeight;bc.width=W*d;bc.height=H*d;bx.setTransform(d,0,0,d,0,0);
+  BW=W<700?84:128;BH=W<700?30:44;cols=Math.ceil(W/(BW+GAP))+2;rows=Math.ceil(H/(BH+GAP))+1;
+  st=new Float32Array(cols*rows*3);rowOff=new Float32Array(rows);kick();
+}
+function kick(){if(!raf&&vis)raf=requestAnimationFrame(bdraw)}
+function bdraw(t){
+  raf=0;if(!vis||document.hidden)return;
+  const dt=Math.min(50,t-last)/1000||.016;last=t;
+  const sx=BW+GAP,sy=BH+GAP,span=cols*sx,R=W<700?120:210,animate=!reduced();
+  bx.clearRect(0,0,W,H);
+  const showMark=px>=0&&px<=W&&py>=0&&py<=H;
+  if(showMark){
+    bx.save();
+    const typeSize=W<700?16:21;
+    bx.font='500 '+typeSize+'px "Space Grotesk", Arial, sans-serif';
+    bx.textAlign='center';bx.textBaseline='middle';
+    const halfWord=bx.measureText('centillion').width/2+3;
+    const x=Math.max(halfWord,Math.min(W-halfWord,px));
+    const y=Math.max(typeSize,Math.min(H-typeSize,py));
+    bx.fillStyle='rgba(44,52,128,.52)';
+    bx.fillText('centillion',x,y);
+    bx.restore();
+  }
+  for(let r=0;r<rows;r++){
+    if(animate)rowOff[r]+=(r%2?-1:1)*(8+(r%5)*3)*dt;
+    const y0=r*sy,half=(r%2)*sx/2;
+    for(let c=0;c<cols;c++){
+      const k=(r*cols+c)*3,x=(((c*sx+rowOff[r]+half)%span)+span)%span-sx,cx=x+BW/2,cy=y0+BH/2;
+      let tx=0,ty=0,tr=0,hot=0;const dx=cx-px,dy=cy-py,dist=Math.hypot(dx,dy);
+      if(dist<R){
+        const f=1-dist/R,e=f*f*(3-2*f),ux=dx/(dist||1),uy=dy/(dist||1);hot=e;
+        const amt=down?-Math.min(e*90,dist*.85):e*60;
+        tx=ux*amt;ty=uy*amt;tr=ux*uy*e*(down?-.5:.5);
+      }
+      st[k]+=(tx-st[k])*.14;st[k+1]+=(ty-st[k+1])*.14;st[k+2]+=(tr-st[k+2])*.14;
+      bx.save();bx.translate(cx+st[k],cy+st[k+1]);bx.rotate(st[k+2]);
+      // Opaque brick faces cover the watermark until the wall parts.
+      if(showMark){
+        bx.fillStyle='#fff';bx.fillRect(-BW/2,-BH/2,BW,BH);
+      }
+      bx.fillStyle=hot>.02?'rgba(44,52,128,'+(.03+hot*.17)+')':'rgba(0,0,0,.03)';bx.fillRect(-BW/2,-BH/2,BW,BH);
+      bx.strokeStyle=hot>.02?'rgba(44,52,128,'+(.2+hot*.6)+')':'rgba(0,0,0,.17)';bx.strokeRect(-BW/2+.5,-BH/2+.5,BW-1,BH-1);
+      bx.restore();
+    }
+  }
+  if(animate)raf=requestAnimationFrame(bdraw);
+}
+hero.addEventListener('pointermove',e=>{const r=bc.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;kick()});
+hero.addEventListener('pointerleave',()=>{px=py=-9999;down=false;kick()});
+hero.addEventListener('pointerdown',e=>{if(!e.target.closest('a,button')){down=true;kick()}});
+addEventListener('pointerup',()=>down=false);addEventListener('pointercancel',()=>down=false);
+new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis)kick()}).observe(bc);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(bsize,120)});
+bsize();
+});
+</script>
+</body></html>
